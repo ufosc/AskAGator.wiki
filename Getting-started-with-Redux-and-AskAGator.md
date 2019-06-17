@@ -61,3 +61,25 @@ export default auth;
 
 ## Using Redux and Hooks
 
+Using redux with Hooks is super simple. To grab a value from the state you call the function useSelector which takes a function, which takes the state and returns the value you want. For example if we want to return the auth from state.auth we do this:
+
+```javascript
+  const auth = useSelector((state: any) => ({ ...state.auth }));
+```
+
+Now for dispatching an action all we do is get the dispatcher with:
+
+```javascript
+  const dispatch = useDispatch();
+```
+
+And then call our action on it:
+
+```javascript
+dispatch(loginAct({
+    email,
+    exists: true,
+    firstName: "",
+    lastName: "",
+}));
+```
